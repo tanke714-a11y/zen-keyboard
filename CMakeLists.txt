@@ -16,6 +16,7 @@ if(CONFIG_SHIELD_ZEN_LEFT OR CONFIG_SHIELD_ZEN_RIGHT)
   # See Kconfig: central-or-standalone only, and never alongside ZMK Studio,
   # which listens on the same UART.
   zephyr_library_sources_ifdef(CONFIG_ZEN_CONFIG_BRIDGE src/zen_config_serial_bridge.c)
+  zephyr_library_sources_ifdef(CONFIG_ZEN_LAYER_NOTIFY src/zen_layer_notify.c)
   zephyr_library_sources_ifdef(CONFIG_PMW3610_ALT drivers/pmw3610_alt/src/pmw3610.c)
   zephyr_library_sources_ifdef(CONFIG_IQS7211E drivers/iqs7211e/src/iqs7211e.c drivers/iqs7211e/src/iqs7211e_reg.c)
 endif()
