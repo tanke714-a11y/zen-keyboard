@@ -216,3 +216,14 @@ config ZEN_CONFIG_BRIDGE
       Only where ZMK owns the USB stack. On a split peripheral
       CONFIG_ZMK_USB is off, the CDC-ACM port exists but nothing manages
       it, and polling it there stops the half waking from deep sleep.
+
+
+config ZEN_LAYER_NOTIFY
+    bool "ZEN layer state BLE notification"
+    default y
+    depends on ZMK_BLE
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    help
+      Expose the active keymap layer state through a
+      read-only Bluetooth LE service for ZEN CheatSheet.
+
