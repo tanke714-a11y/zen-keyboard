@@ -221,19 +221,6 @@ static int zen_layer_event_listener(
         k_work_submit(&zen_layer_notify_work);
     }
 
-    // Physical key press or release
-    const struct zmk_position_state_changed *event =
-        as_zmk_position_state_changed(eh);
-
-    if (event) {
-
-        update_key_state(
-            event->position,
-            event->state
-        );
-
-        k_work_submit(&zen_key_notify_work);
-    }
 
     return ZMK_EV_EVENT_BUBBLE;
 }
@@ -247,3 +234,23 @@ ZMK_SUBSCRIPTION(
     zen_layer_notify,
     zmk_layer_state_changed
 );
+
+// Capture physical key state before ZMK combo processing.
+
+extern int __real_raise_zmk_position_state_changed(
+    struct zmk_position_state_changed data
+);
+
+int __wrap_raise_zmk_position_state_changed(
+    struct zmk_position_state_changed data
+)
+{
+    update_key_state(
+        data.position,
+        data.state
+    );
+
+    k_work_submit(&zen_key_notify_work);
+
+    return __real_raise_zmk_position_state_changed(data);
+}
