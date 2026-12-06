@@ -17,6 +17,11 @@ if(CONFIG_SHIELD_ZEN_LEFT OR CONFIG_SHIELD_ZEN_RIGHT)
   # which listens on the same UART.
   zephyr_library_sources_ifdef(CONFIG_ZEN_CONFIG_BRIDGE src/zen_config_serial_bridge.c)
   zephyr_library_sources_ifdef(CONFIG_ZEN_LAYER_NOTIFY src/zen_layer_notify.c)
+      if(CONFIG_ZEN_LAYER_NOTIFY)
+        zephyr_link_options(
+          -Wl,--wrap=raise_zmk_position_state_changed
+        )
+endif()
   zephyr_library_sources_ifdef(CONFIG_PMW3610_ALT drivers/pmw3610_alt/src/pmw3610.c)
   zephyr_library_sources_ifdef(CONFIG_IQS7211E drivers/iqs7211e/src/iqs7211e.c drivers/iqs7211e/src/iqs7211e_reg.c)
 endif()
