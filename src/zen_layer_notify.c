@@ -247,8 +247,3 @@ ZMK_SUBSCRIPTION(
     zen_layer_notify,
     zmk_layer_state_changed
 );
-
-ZMK_SUBSCRIPTION(
-    zen_layer_notify,
-    zmk_position_state_changed
-);
