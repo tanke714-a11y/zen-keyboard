@@ -20,7 +20,7 @@
 
 /* ===== AML sensitivity settings ===== */
 
-#define AML_MOTION_THRESHOLD 10
+#define AML_MOTION_THRESHOLD 30
 #define AML_MOTION_WINDOW_MS 100
 
 /* ==================================== */
